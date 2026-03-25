@@ -1,0 +1,258 @@
+/* ============================================
+   SDG 14: Life Below Water - Global Styles
+   ============================================ */
+
+/* 1. RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #2c3e50;
+    background-color: #ffffff;
+}
+
+/* 2. HEADER & NAVIGATION */
+header {
+    background: linear-gradient(135deg, #0f5c8e 0%, #0d4a70 100%);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.brand img {
+    border-radius: 50%;
+    object-fit: cover;
+    max-width: 120px;
+    height: auto;
+}
+
+header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+}
+
+header nav a:hover,
+header nav a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #1abc9c;
+}
+
+/* 3. MAIN CONTENT */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* 4. HERO SECTION */
+.home-hero {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #ecf0f1 0%, #d5eaf7 100%);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    
+}
+
+.home-hero h1 {
+    font-size: 2.5rem;
+    color: #0f5c8e;
+    margin-bottom: 1rem;
+}
+
+.home-hero p {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 5. CARDS GRID */
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid #1abc9c;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.card h3 {
+    color: #0f5c8e;
+    font-size: 1.3rem;
+    padding: 1.5rem 1.2rem 0.5rem;
+    
+}
+
+.card p {
+    padding: 0.5rem 1.5rem;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+.card ul {
+    padding: 0 1.5rem 1.5rem;
+    list-style-position: inside;
+    color: #2c3e50;
+}
+
+.card ul li {
+    padding: 0.4rem 0;
+    font-size: 0.9rem;
+}
+
+/* 6. GALLERY SECTION */
+.card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Individual Card Styling */
+.topic-card {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 12px;
+    overflow: hidden; /* Ensures the image doesn't spill over the rounded corners */
+    display: block;   /* Makes the whole area clickable */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none; /* Removes the underline from the link text */
+        }
+
+           
+        /* Hover effect to make them interactive */
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Image styling */
+.topic-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images fill the square without stretching */
+    display: block;
+        }
+
+        /* The dark green gradient overlay at the bottom */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    /* Fades from transparent down to a dark forest green */
+    background: linear-gradient(to top, rgba(34, 75, 50, 0.95), transparent);
+        }
+
+        /* Text styling */
+.topic-card h3 {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6); /* Improves readability over busy images */
+        }
+
+
+
+/* 8. FOOTER */
+footer {
+    background: #0f5c8e;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 3rem;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+footer p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: white;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+footer a:hover {
+   
+    color: #1abc9c;
+} 
+
+
+
+

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Below Water | Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page-specific Gallery Styling */
+        .gallery-hero {
+            text-align: center;
+            background: linear-gradient(135deg, #e5f3ff 0%, #d1f0e6 100%);
+            padding: 1.8rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            grid-auto-rows: 1fr;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 2px solid #e1f1ff;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            background-color: white;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item .label {
+            padding: 0.75rem;
+            font-weight: 600;
+            color: #0f5c8e;
+            background-color: #f9fcff;
+            text-align: center;
+        }
+
+        .gallery-item.hovered {
+            transform: translateY(-3px);
+            border-color: #1abc9c;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item:focus-visible {
+            outline: 3px solid #1abc9c;
+            outline-offset: 2px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 30, 50, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 200;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: white;
+            border: 4px solid #0f5c8e;
+            border-radius: 10px;
+            max-width: 900px;
+            width: min(100%, 900px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1f3f5d;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .modal-content h2 {
+            margin-top: 0.3rem;
+            color: #0f5c8e;
+        }
+
+        .modal-content img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+            align-items: center;
+        }
+
+        .modal-controls label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #162a41;
+        }
+
+        .modal-controls select {
+            padding: 0.45rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid #1abc9c;
+            background: #f4faf7;
+            font: inherit;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 12px;
+            top: 12px;
+            border: none;
+            background: #e74c3c;
+            color: white;
+            width: 32px;
+            height: 32px;
+            font-size: 1.1rem;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            background: #c0392b;
+        }
+
+        .active-page {
+            border-color: rgba(255, 255, 255, 0.35) !important;
+            background-color: rgba(255, 255, 255, 0.25) !important;
+            color: #1abc9c !important;
+        }
+
+        .modal-content.page-scheme-dark {
+            background-color: #102a42;
+            color: #dbe9ff;
+        }
+
+        .modal-content.page-scheme-sea {
+            background-color: #ebf9f4;
+            color: #0f5c8e;
+        }
+
+        .modal-content.font-serif {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .modal-content.font-mono {
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Page layout with footer at bottom */
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        footer {
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <img src="image/logo.png" alt="Site logo placeholder">
+            <span>Life Below Water</span>
+        </div>
+        <nav aria-label="Primary navigation">
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a id="navGallery" href="gallery.html" class="active">Gallery</a></li>
+                <li><a href="splash.html">Splash</a></li>
+                <li><a href="ais.html">AIS</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="sitemap.html">Sitemap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="gallery-hero">
+            <h1>SDG 14 Gallery: Life Below Water in Action</h1>
+            <p>Explore photos with deep descriptions and learn how each supports marine conservation and sustainability.</p>
+        </section>
+
+        <section class="gallery-grid" aria-label="SDG gallery items">
+            <article class="gallery-item" tabindex="0" data-img="image/card1.png" data-title="Coastal Cleanup Day" data-description="Community volunteers collected 2,500 kg of marine litter, including plastic bottles and fishing nets, preventing harm to local fish and turtles.">
+                <img src="image/card1.png" alt="Volunteers collecting plastic waste on a beach">
+                <div class="label">Coastal Cleanup Day</div>
+            </article>
+
+            <article class="gallery-item" tabindex="0" data-img="image/card2.png" data-title="Mangrove Restoration" data-description="Students planted native mangroves to stabilize shorelines and boost habitat for fish, shrimp, and migratory birds in the estuary.">
+                <img src="image/card2.png" alt="Young mangrove saplings planted along a shoreline">
+                <div class="label">Mangrove Restoration</div>
+            </article>
+
+            <article class="gallery-item" tabindex="0" data-img="image/card3.png" data-title="Sustainable Seafood Awareness" data-description="Local partners promoted sustainable seafood labels and fishery-friendly recipes to reduce pressure on overfished species.">
+                <img src="image/card3.png" alt="Sustainable seafood meal with certified label">
+                <div class="label">Sustainable Seafood Awareness</div>
+            </article>
+
+            <article class="gallery-item" tabindex="0" data-img="image/learn about coral bleaching .png" data-title="Coral Bleaching Education" data-description="An educational campaign showed causes of bleaching and best practices to protect coral reefs from warming and pollution.">
+                <img src="image/learn about coral bleaching .png" alt="Coral reef suffering bleaching from warm water">
+                <div class="label">Coral Bleaching Education</div>
+            </article>
+        </section>
+
+        <div id="expanded_overlay" class="modal-overlay hidden" aria-hidden="true">
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="expanded-title">
+                <button id="close_view" class="close-modal" aria-label="Close expanded view">×</button>
+                <img id="expanded_img" src="" alt="Expanded gallery item">
+                <h2 id="expanded_title"></h2>
+                <p id="expanded_description"></p>
+
+                <div class="modal-controls" aria-label="Customize extended view">
+                    <label for="color_scheme">Tile Theme:</label>
+                    <select id="color_scheme" aria-label="Choose color theme for expanded view">
+                        <option value="default">Default (light)</option>
+                        <option value="sea">Sea Breeze</option>
+                        <option value="dark">Deep Ocean</option>
+                    </select>
+
+                    <label for="font_style">Font Style:</label>
+                    <select id="font_style" aria-label="Choose font style for expanded view">
+                        <option value="sans">Sans-serif</option>
+                        <option value="serif">Serif</option>
+                        <option value="mono">Monospace</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SDG 14 Coursework | Group Project</p>
+        <p><a href="pageEditor_ST1.html">Page Editor ST1</a> | <a href="validation_ST1.html">Validation ST1</a></p>
+    </footer>
+
+    <script>
+        const items = document.querySelectorAll('.gallery-item');
+        const overlay = document.getElementById('expanded_overlay');
+        const modalContent = overlay.querySelector('.modal-content');
+        const expandedImg = document.getElementById('expanded_img');
+        const expandedTitle = document.getElementById('expanded_title');
+        const expandedDescription = document.getElementById('expanded_description');
+        const closeView = document.getElementById('close_view');
+        const colorSchemeSelect = document.getElementById('color_scheme');
+        const fontStyleSelect = document.getElementById('font_style');
+
+        function setExpansionValues(item) {
+            const img = item.getAttribute('data-img');
+            const title = item.getAttribute('data-title');
+            const description = item.getAttribute('data-description');
+
+            expandedImg.src = img;
+            expandedImg.alt = title + ' image';
+            expandedTitle.textContent = title;
+            expandedDescription.textContent = description;
+
+            overlay.classList.remove('hidden');
+            overlay.setAttribute('aria-hidden', 'false');
+            closeView.focus();
+        }
+
+        function closeExpandedView() {
+            overlay.classList.add('hidden');
+            overlay.setAttribute('aria-hidden', 'true');
+            modalContent.classList.remove('page-scheme-dark', 'page-scheme-sea', 'font-serif', 'font-mono');
+            colorSchemeSelect.value = 'default';
+            fontStyleSelect.value = 'sans';
+        }
+
+        items.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.classList.add('hovered');
+            });
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('hovered');
+            });
+
+            item.addEventListener('click', () => {
+                setExpansionValues(item);
+            });
+
+            item.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    setExpansionValues(item);
+                }
+            });
+        });
+
+        closeView.addEventListener('click', closeExpandedView);
+
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                closeExpandedView();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+                closeExpandedView();
+            }
+        });
+
+        colorSchemeSelect.addEventListener('change', (event) => {
+            modalContent.classList.remove('page-scheme-dark', 'page-scheme-sea');
+            switch (event.target.value) {
+                case 'sea':
+                    modalContent.classList.add('page-scheme-sea');
+                    break;
+                case 'dark':
+                    modalContent.classList.add('page-scheme-dark');
+                    break;
+                default:
+                    break;
+            }
+        });
+
+        fontStyleSelect.addEventListener('change', (event) => {
+            modalContent.classList.remove('font-serif', 'font-mono');
+            switch (event.target.value) {
+                case 'serif':
+                    modalContent.classList.add('font-serif');
+                    break;
+                case 'mono':
+                    modalContent.classList.add('font-mono');
+                    break;
+                default:
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>
